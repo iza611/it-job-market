@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT jobs: pay by experience and workforce trends</title>
+  <meta name="description" content="How IT and data/AI salaries change with years of experience, in the world, Europe and Poland. Based on the Stack Overflow Developer Survey 2026.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Lets keyboard users jump past the header straight to the content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>IT jobs: pay and workforce</h1>
+      <p class="lede">How yearly pay changes from junior to senior in the world, Europe and Poland, and how the IT workforce in Europe changed from 2011 to 2025.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+
+    <section aria-labelledby="explore-heading">
+      <h2 id="explore-heading">Pay by years of experience</h2>
+
+      <!-- Radio buttons: Tab moves between groups, arrow keys move within a group -->
+      <form class="controls" aria-label="Choose what to show">
+        <fieldset>
+          <legend>Place</legend>
+          <label><input type="radio" name="region" value="world" checked> World</label>
+          <label><input type="radio" name="region" value="europe"> Europe</label>
+          <label><input type="radio" name="region" value="poland"> Poland</label>
+        </fieldset>
+        <fieldset>
+          <legend>Roles</legend>
+          <label><input type="radio" name="roles" value="all" checked> All IT roles</label>
+          <label><input type="radio" name="roles" value="data_ai"> Data and AI roles</label>
+        </fieldset>
+      </form>
+
+      <!-- Screen readers announce this sentence each time the choice changes -->
+      <p id="summary" class="summary" aria-live="polite"></p>
+
+      <figure class="chart-figure">
+        <figcaption id="chart-title" class="chart-title"></figcaption>
+        <!-- The chart is a picture of the table below, so screen readers skip it and read the table instead -->
+        <div id="chart" class="chart" aria-hidden="true"></div>
+      </figure>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-caption">
+        <table id="data-table">
+          <caption id="table-caption"></caption>
+          <thead>
+            <tr>
+              <th scope="col">Experience</th>
+              <th scope="col">Median pay</th>
+              <th scope="col">Middle half earns</th>
+              <th scope="col">Answers</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="trend-heading">
+      <h2 id="trend-heading">How the IT workforce changed, 2011–2025</h2>
+      <p>These are official counts of people who actually work as ICT specialists: people whose main job is to build, run or maintain IT systems. The EU and Poland are always shown. You can add up to 6 more countries.</p>
+      <p id="trend-facts" class="facts"></p>
+
+      <details class="picker" id="picker">
+        <summary>Choose countries <span id="pick-count"></span></summary>
+        <fieldset>
+          <legend>Countries to compare with the EU and Poland (up to 6)</legend>
+          <div class="checks" id="country-checks"></div>
+        </fieldset>
+      </details>
+      <!-- Screen readers announce changes to the country choice here -->
+      <p id="pick-status" class="pick-status" aria-live="polite"></p>
+
+      <h3 id="shown-heading" class="legend-heading">Countries shown</h3>
+      <ul class="legend" id="trend-legend" aria-labelledby="shown-heading"></ul>
+
+      <figure class="chart-figure">
+        <figcaption class="chart-title">ICT specialists as a share of all working people (%)</figcaption>
+        <div class="line-chart" id="chart-share" aria-hidden="true"></div>
+      </figure>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-share">
+        <table class="year-table" id="table-share"><caption id="cap-share">ICT specialists as a share of all working people, %, 2011–2025</caption></table>
+      </div>
+
+      <figure class="chart-figure">
+        <figcaption class="chart-title">Share of ICT specialists aged under 35 (%)</figcaption>
+        <div class="line-chart" id="chart-age" aria-hidden="true"></div>
+      </figure>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-age">
+        <table class="year-table" id="table-age"><caption id="cap-age">Share of ICT specialists aged 15 to 34, %, 2011–2025</caption></table>
+      </div>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-people">
+        <table id="table-people"><caption id="cap-people">Number of people working as ICT specialists, 2011 and 2025</caption></table>
+      </div>
+      <p class="source-note">Source: Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/isoc_sks_itspt/default/table">ICT specialists in employment</a> and <a href="https://ec.europa.eu/eurostat/databrowser/view/isoc_sks_itspa/default/table">ICT specialists by age</a>, updated 17 April 2026. A dash (–) means no data for that year.</p>
+    </section>
+
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">About this data</h2>
+      <ul>
+        <li><strong>Who answered:</strong> developers and other tech workers who chose to fill in the Stack Overflow Developer Survey 2026. They are not a random sample of all IT workers.</li>
+        <li><strong>Who is counted here:</strong> people who said they are employed, gave their years of professional experience, and gave a yearly pay between 1,000 and 1,000,000 US dollars. Students and retired people are left out.</li>
+        <li><strong>Pay:</strong> total yearly pay before tax (salary, bonuses and perks), converted to US dollars by Stack Overflow. The <em>median</em> is the middle value: half earn more, half earn less.</li>
+        <li><strong>Data and AI roles:</strong> AI/ML engineer, applied scientist, data engineer, data scientist, data or business analyst, and developer of AI apps or physical AI.</li>
+        <li><strong>Europe:</strong> all European countries in the survey, including the UK, Switzerland, Norway, Ukraine and Russia.</li>
+        <li><strong>Small groups:</strong> when fewer than 15 people answered, we don't show a number, because it would be too unreliable.</li>
+      </ul>
+      <h3>Workforce trend (Eurostat)</h3>
+      <ul>
+        <li><strong>Who is counted:</strong> everyone whose main job is ICT work, in any industry, based on the EU Labour Force Survey. It does not separate data and AI jobs from other IT jobs.</li>
+        <li><strong>Why 2011:</strong> the way jobs were classified changed in 2011, so earlier years can't be compared with later ones.</li>
+        <li><strong>Breaks and estimates:</strong> Eurostat marks some years as breaks in the series, for example 2021, when the EU changed the survey rules. Many values are Eurostat estimates. Small jumps around those years may come from the method, not the job market.</li>
+        <li><strong>Age:</strong> Eurostat only publishes two age groups for ICT specialists: 15–34 and 35–74.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Pay data: <a href="https://survey.stackoverflow.co/">Stack Overflow Developer Survey 2026</a>, Stack Exchange Inc., used under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>.</p>
+      <p>Workforce data: Eurostat. Reused under the <a href="https://ec.europa.eu/eurostat/about-us/policies/copyright">Eurostat copyright and reuse policy</a>.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="eurostat-data.js"></script>
+  <script src="trends.js"></script>
+</body>
+</html>
